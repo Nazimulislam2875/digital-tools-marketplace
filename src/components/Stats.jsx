@@ -1,23 +1,24 @@
-import packageIcon from '../assets/products/package.png'
-import userIcon from '../assets/products/user.png'
-import portfolioIcon from '../assets/products/portfolio.png'
-import rocketIcon from '../assets/products/rocket.png'
-
 const stats = [
-  { value: 'One place', label: 'For your digital toolkit', image: packageIcon },
-  { value: 'Three steps', label: 'From discovery to doing', image: userIcon },
-  { value: 'Your choice', label: 'Tools to fit your workflow', image: portfolioIcon },
-  { value: 'Clear prices', label: 'Before you make a decision', image: rocketIcon },
+  { value: '50K+', label: 'Active Users' },
+  { value: '200+', label: 'Premium Tools' },
+  { value: '4.9', label: 'Rating' },
 ]
 
 function Stats() {
   return (
-    <section id="stats" className="border-y border-slate-100 bg-white" aria-label="DigiTools at a glance">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-4 lg:px-8">
-        {stats.map(({ value, label, image }) => (
-          <div key={label} className="flex items-center justify-center gap-3 sm:gap-4">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-indigo-50 sm:h-12 sm:w-12"><img src={image} alt="" className="h-6 w-6 object-contain" /></span>
-            <div><p className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">{value}</p><p className="mt-0.5 text-xs text-slate-500 sm:text-sm">{label}</p></div>
+    <section
+      id="stats"
+      className="bg-gradient-to-r from-[#602ff7] to-[#9515fa] text-white"
+      aria-label="DigiTools statistics"
+    >
+      <div className="mx-auto grid max-w-5xl grid-cols-3 px-4 py-10 sm:px-8 sm:py-14 lg:py-20">
+        {stats.map(({ value, label }, index) => (
+          <div
+            key={label}
+            className={`relative flex flex-col items-center justify-center gap-2 text-center ${index < stats.length - 1 ? 'after:absolute after:right-0 after:top-1/2 after:h-12 after:w-px after:-translate-y-1/2 after:bg-white/35 sm:after:h-16 lg:after:h-20' : ''}`}
+          >
+            <p className="text-2xl font-bold leading-none tracking-tight min-[375px]:text-3xl sm:text-5xl lg:text-6xl">{value}</p>
+            <p className="text-xs leading-5 text-white/80 sm:text-base lg:text-lg">{label}</p>
           </div>
         ))}
       </div>

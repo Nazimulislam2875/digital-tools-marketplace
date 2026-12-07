@@ -1,38 +1,52 @@
-# DigiTools
+# DigiTools — Digital Tools Marketplace
 
-DigiTools is a responsive digital tools storefront concept built with React and Vite. Visitors can browse a curated set of creative and productivity resources, compare one-time and subscription pricing, and manage a simple in-page cart.
+A responsive digital tools storefront built with **React and Vite**. Explore creative and productivity tools, compare pricing plans, and manage selected products through an interactive shopping cart.
 
-## Features
+## 🚀 Live Demo
 
-- Responsive landing page with navigation, hero, stats, how-it-works, pricing, and footer sections.
-- Eight digital tool cards with descriptions, tags, feature lists, local icons, and billing periods.
-- Product and cart views with duplicate prevention, item removal, period-aware totals, and checkout that clears the demo cart.
-- React Toastify feedback for adding, duplicate attempts, removing items, and checkout actions.
+**[Visit DigiTools](https://digital-tools-marketplace.vercel.app/)**
 
-The cart and checkout are client-side demonstrations. The project does not process payments or store cart data on a server.
+## 📌 Project Overview
 
-## Technologies
+DigiTools is a frontend marketplace concept designed to provide a simple and intuitive experience for browsing digital products.
+
+Users can explore a curated collection of creative and productivity tools, review their features and pricing periods, and manage their selections through a client-side shopping cart.
+
+The interface is designed to work across desktop, tablet, and mobile devices.
+
+## ✨ Features
+
+- **Responsive Landing Page:** Navigation, hero banner, statistics, how-it-works, pricing, and footer sections.
+- **Digital Product Catalog:** Eight digital tools with descriptions, tags, feature lists, local icons, and billing periods.
+- **Product & Cart Views:** Switch between browsing products and viewing selected items.
+- **Cart Management:** Add and remove products with duplicate-item prevention.
+- **Price Calculation:** Period-aware pricing and cart totals.
+- **Checkout Interaction:** Clear all selected products through the checkout action.
+- **Toast Notifications:** Feedback for adding products, duplicate attempts, removing items, and checkout actions.
+
+## 🛠️ Technologies
 
 - React 19
+- JavaScript (ES6+)
 - Vite
 - Tailwind CSS 4
 - DaisyUI 5
 - React Toastify
 
-## Requirements
+## ⚙️ Requirements
 
 - Node.js (LTS recommended)
 - npm
 
-## Installation
+## 💻 Installation
 
-Clone or download this repository, open a terminal in the project directory, and install the dependencies:
+Open a terminal in the project directory and install the dependencies:
 
 ```bash
 npm install
 ```
 
-## Local development
+## ▶️ Local Development
 
 Start the Vite development server:
 
@@ -40,15 +54,42 @@ Start the Vite development server:
 npm run dev
 ```
 
-Open the local URL printed by Vite in your browser. To create and preview a production build, run:
+Open the local URL printed by Vite in your browser.
+
+## 📦 Production Build
+
+Create an optimized production build:
 
 ```bash
 npm run build
+```
+
+Preview the production build locally:
+
+```bash
 npm run preview
 ```
 
-Run the configured linter with:
+## 🔍 Linting
+
+Run the configured ESLint checks:
 
 ```bash
 npm run lint
 ```
+
+## 📖 Project Scope
+
+DigiTools is a frontend-focused project demonstrating responsive UI development, product browsing, cart state management, and client-side interactions.
+
+The cart and checkout are demonstration features. Cart data is not stored on a server, and checkout does not process real payments.
+
+## 👨‍💻 Author
+
+**Nazimul Islam**
+
+[GitHub Profile](https://github.com/Nazimulislam2875)
+
+---
+
+Built with React, Vite, and Tailwind CSS.

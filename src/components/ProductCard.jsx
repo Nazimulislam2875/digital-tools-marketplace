@@ -1,44 +1,43 @@
 const tagStyles = {
-  popular: 'bg-indigo-50 text-indigo-700',
-  value: 'bg-emerald-50 text-emerald-700',
-  creator: 'bg-fuchsia-50 text-fuchsia-700',
-  creative: 'bg-amber-50 text-amber-700',
-  team: 'bg-sky-50 text-sky-700',
-  bundle: 'bg-violet-50 text-violet-700',
-  focus: 'bg-rose-50 text-rose-700',
-  new: 'bg-teal-50 text-teal-700',
+  'best-seller': 'bg-amber-100 text-amber-700',
+  popular: 'bg-indigo-100 text-violet-700',
+  new: 'bg-emerald-100 text-emerald-700',
 }
 
 const periodLabels = {
-  'one-time': 'one-time',
-  monthly: '/ month',
-  yearly: '/ year',
+  'one-time': '/One-Time',
+  monthly: '/Mo',
+  yearly: '/Year',
 }
 
 function ProductCard({ product, onBuyNow, isInCart }) {
   const { name, description, price, period, tag, tagType, features, icon } = product
 
   return (
-    <article className="card h-full border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/60">
-      <div className="card-body gap-0 p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-indigo-50"><img src={icon} alt="" className="h-7 w-7 object-contain" /></span>
-          <span className={`badge border-0 px-3 py-3 text-xs font-semibold ${tagStyles[tagType] ?? 'bg-slate-100 text-slate-700'}`}>{tag}</span>
+    <article className="card h-full rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="card-body gap-0 p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-2">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-slate-100 bg-white">
+            <img src={icon} alt="" className="h-7 w-7 object-contain" />
+          </span>
+          <span className={`badge rounded-full border-0 px-3 py-3 text-[11px] font-medium ${tagStyles[tagType] ?? 'bg-slate-100 text-slate-700'}`}>{tag}</span>
         </div>
 
-        <h3 className="mt-5 text-lg font-bold text-slate-900 sm:text-xl">{name}</h3>
-        <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{description}</p>
+        <h3 className="mt-3 text-lg font-semibold leading-6 tracking-tight text-slate-900">{name}</h3>
+        <p className="mt-2 min-h-10 text-sm leading-5 text-slate-500">{description}</p>
 
-        <div className="mt-5 flex items-baseline gap-1.5 border-b border-slate-100 pb-5">
-          <span className="text-3xl font-extrabold tracking-tight text-slate-950">${price}</span>
+        <p className="mt-3 flex items-baseline gap-0 text-slate-900">
+          <span className="text-xl font-bold">${price}</span>
           <span className="text-sm text-slate-500">{periodLabels[period]}</span>
-        </div>
+        </p>
 
-        <ul className="mt-5 flex-1 space-y-3 text-sm text-slate-600">
-          {features.map((feature) => <li key={feature} className="flex items-start gap-2.5"><span className="mt-0.5 text-indigo-600" aria-hidden="true">✓</span><span>{feature}</span></li>)}
+        <ul className="mt-3 flex-1 space-y-1.5 text-sm leading-5 text-slate-600">
+          {features.map((feature) => <li key={feature} className="flex items-start gap-2"><span className="text-emerald-500" aria-hidden="true">✓</span><span>{feature}</span></li>)}
         </ul>
 
-        <button type="button" onClick={() => onBuyNow(product)} className={`btn mt-6 w-full rounded-full border-0 text-white ${isInCart ? 'bg-emerald-600 hover:bg-emerald-700' : 'btn-primary bg-indigo-600 hover:bg-indigo-700'}`}>{isInCart ? 'In Cart · Add Again' : 'Buy Now'}</button>
+        <button type="button" onClick={() => onBuyNow(product)} className={`btn mt-3 min-h-10 h-10 w-full rounded-full border-0 bg-gradient-to-r from-violet-700 to-purple-600 px-3 text-sm font-medium text-white hover:from-violet-800 hover:to-purple-700 ${isInCart ? 'ring-2 ring-emerald-300 ring-offset-2' : ''}`}>
+          {isInCart ? 'In Cart · Add Again' : 'Buy Now'}
+        </button>
       </div>
     </article>
   )
